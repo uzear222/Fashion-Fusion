@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Open Sans", sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0;
+   background: linear-gradient(145deg, rgb(238, 101, 174), #7968a1ff);
+  position: relative;
+  overflow-y: auto;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('img/bg.jpg') center/cover no-repeat;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 40px;
+  background: #4a004f94;
+  border-radius: 0 0 20px 20px;
+  color: rgb(255, 255, 255);
+  
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.main-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  margin: 5px 0 0;
+  color: #e5c1d1;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+  gap: 30px;
+}
+
+.logo-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+.wrapper {
+  margin: 60px auto;
+  z-index: 1;
+  width: 600px;
+  border-radius: 15px;
+  padding: 48px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.252);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(28px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px){
+    .wrapper{
+        width: 100%;
+    max-width: 350px;
+    }
+}
+
+.wrapper:hover {
+  box-shadow: 0 12px 48px rgba(8, 8, 8, 0.5);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.input-field {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-field input,
+.input-field textarea,
+.input-field select {
+  width: 100%;
+  padding: 12px 10px;
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  color: white;
+  outline: none;
+  position: relative;
+  z-index: 1;  /* ✅ ensure input is above background but below label */
+}
+
+.input-field label {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 2;  /* ✅ label above input */
+}
+
+/* ✅ When input is focused or filled, move label up */
+.input-field input:focus + label,
+.input-field input:valid + label,
+.input-field textarea:focus + label,
+.input-field textarea:valid + label,
+.input-field select:focus + label,
+.input-field select:valid + label {
+  top: -8px;
+  font-size: 12px;
+  color: #ffe3ec;
+  background-color: transparent;
+  padding: 0 5px;
+}
+
+
+select {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    font-size: 16px;
+    outline: none;
+    appearance: none; /* hide default arrow */
+    background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position-x: 98%;
+    background-position-y: 50%;
+    cursor: pointer;
+  }
+
+  select option {
+    background-color: #6a0dad;
+    color: white;
+  }
+
+.input-field input:focus + label,
+.input-field input:valid + label,
+.input-field textarea:focus + label,
+.input-field textarea:valid + label {
+  font-size: 0.9rem;
+  top: 10px;
+  transform: translateY(-150%);
+  color: #ffdde1;
+}
+
+button {
+  background-color: #6a0dad;
+  color: #fffffff9;
+  font-weight: 600;
+  border: silver;
+  padding: 15px 20px;
+  cursor: pointer;
+  border-radius: 25px;
+  font-size: 16px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+button:hover {
+  color: #c9bad3;
+  background: rgba(255, 255, 255, 0.212);
+  border-color: #e5e0e9;
+  box-shadow: 0 0 10px #eae6ec, 0 0 20px #eae6ee88, 0 0 30px #f3f0f566;
+  text-shadow: 0 0 5px #59074a;
+}
+
+.back-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 25px;
+  background: transparent;
+  border: 2px solid #6a0dad;
+  color: #6a0dad;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.back-button:hover {
+  background: #6a0dad;
+  color: rgb(255, 255, 255);
+  box-shadow: 0 0 10px #6a0dad, 0 0 20px #6a0dad88, 0 0 30px #6a0dad66;
+  text-shadow: 0 0 5px #fff;
+}
+
+
+.register {
+  text-align: center;
+  margin-top: 30px;
+  color: #ffffff;
+}
+
